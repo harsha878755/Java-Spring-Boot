@@ -1,0 +1,59 @@
+
+package Constructor;
+
+import java.util.Scanner;
+
+public class RailwayReservation {
+
+    String trainName;
+    String passengername;
+    int Availableseats;
+    int bookedseats;
+
+    // Default Constructor
+    RailwayReservation() {
+        trainName = "Vande Bharat";
+        Availableseats = 10;
+        bookedseats = 0;
+    }
+
+    void booktickets(String name, int seats) {
+
+        if (seats > 0 && seats <= Availableseats) {
+
+            passengername = name;
+            bookedseats = seats;
+            Availableseats -= seats;
+
+            System.out.println("Ticket booked successfully!");
+        } else {
+            System.out.println("Seats not available!");
+        }
+    }
+
+    void display() {
+        System.out.println("\nTrain: " + trainName);
+        System.out.println("Passenger: " + passengername);
+        System.out.println("Booked Seats: " + bookedseats);
+        System.out.println("Available Seats: " + Availableseats);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        RailwayReservation r = new RailwayReservation();
+
+        System.out.println("Enter passenger name:");
+        String name = sc.nextLine();
+
+        System.out.println("Enter number of seats:");
+        int seats = sc.nextInt();
+
+        r.booktickets(name, seats);
+
+        r.display();
+
+        sc.close();
+    }
+}
